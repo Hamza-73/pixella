@@ -100,23 +100,26 @@ export default function AppSidebar() {
 
             <SidebarMenuItem>
               <SidebarMenuButton asChild>
-                <a href="#">
+                <Link href="/create">
                   <PlusSquare className="w-6 h-6" />
                   <span className="ml-4">Create</span>
-                </a>
+                </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
 
             <SidebarMenuItem>
               <SidebarMenuButton asChild>
                 <Link href="/profile">
-                  <Image
-                    src={user?.image ?? "https://mjzxipdpniqclwvhxfxr.supabase.co/storage/v1/object/public/Pixella/avatar.png"}
-                    alt="Profile"
-                    width={24}
-                    height={24}
-                    className="rounded-full"
+                  <img
+                    src={
+                      user?.image
+                        ? `${user?.image}?t=${Date.now()}`
+                        : "https://mjzxipdpniqclwvhxfxr.supabase.co/storage/v1/object/public/Pixella/avatar.png" // put a default avatar in your /public folder
+                    }
+                    alt="Profile Picture"
+                    className="w-10 h-10 rounded-full object-cover cursor-pointer p-1"
                   />
+
                   <span className="ml-4">Profile</span>
                 </Link>
               </SidebarMenuButton>

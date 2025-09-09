@@ -25,13 +25,13 @@ model User {
   posts     Post[]
   comments  Comment[]
   createdAt DateTime  @default(now())
+  isPublic  Boolean   @default(true)
 }
 
 model Post {
   id        Int       @id @default(autoincrement())
   caption   String?
-  content   String?
-  image     String?
+  image     Json      //store array
   author    User      @relation(fields: [authorId], references: [id])
   authorId  Int
   comments  Comment[]

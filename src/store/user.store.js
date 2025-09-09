@@ -1,0 +1,45 @@
+import { create } from "zustand";
+
+const useUserStore = create((set) => ({
+  uploadProfilePicture: async (file) => {
+    try {
+      const formData = new FormData();
+      formData.append("profilePicture", file);
+
+      const res = await fetch("/api/user/upload-profile-picture", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+      console.log("Upload Profile Picture response:", data);
+
+      if (data.success) {
+        set((state) => ({
+          user: { ...state.user, image: data.profilePicture },
+        }));
+        return data.profilePicture;
+      } else {
+        throw new Error(data.message || "Upload failed");
+      }
+    } catch (error) {
+      throw error;
+    }
+  },
+
+  uploadPost: async (files, caption) => {
+    const formData = new FormData();
+    files.forEach((img) => {
+      formData.append("pictures", img);
+    });
+    formData.append("caption", caption);
+    const res = await fetch("/api/user/post", {
+      method: "POST",
+      body: formData,
+    });
+    const data = await res.json();
+    return data
+  },
+}));
+
+export default useUserStore;
