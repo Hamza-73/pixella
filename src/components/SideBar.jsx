@@ -117,7 +117,7 @@ export default function AppSidebar() {
                         : "https://mjzxipdpniqclwvhxfxr.supabase.co/storage/v1/object/public/Pixella/avatar.png" // put a default avatar in your /public folder
                     }
                     alt="Profile Picture"
-                    className="w-10 h-10 rounded-full object-cover cursor-pointer p-1"
+                    className="w-10 h-10 rounded-full object-cover cursor-pointer p-1 py-1.5"
                   />
 
                   <span className="ml-4">Profile</span>

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 export async function middleware(req) {
-  const publicRoutes = ["/"];
+  const publicRoutes = ["/", "/register"];
   let user = null;
 
   try {

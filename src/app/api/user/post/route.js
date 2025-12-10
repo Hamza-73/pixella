@@ -47,7 +47,7 @@ export async function POST(req) {
       data: {
         caption: caption || "",
         image: uploadedUrls,
-        authorId: userId,
+        userId: userId,
       },
     });
 

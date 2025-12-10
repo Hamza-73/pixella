@@ -12,7 +12,6 @@ const useUserStore = create((set) => ({
       });
 
       const data = await res.json();
-      console.log("Upload Profile Picture response:", data);
 
       if (data.success) {
         set((state) => ({
@@ -38,7 +37,24 @@ const useUserStore = create((set) => ({
       body: formData,
     });
     const data = await res.json();
-    return data
+    return data;
+  },
+
+  fetchMyPosts: async () => {
+    const res = await fetch("/api/user/post/get-my-posts", {
+      method: "GET",
+    });
+    const data = await res.json();
+    return data?.posts;
+  },
+
+  comment: async (comment, postId) => {
+    const res = await fetch("/api/user/post/comment", {
+      method: "POST",
+      body: JSON.stringify({ comment, postId }),
+    });
+    const data = await res.json();
+    return data;
   },
 }));
 

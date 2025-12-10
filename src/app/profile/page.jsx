@@ -12,15 +12,19 @@ import {
 import useAuthStore from "@/store/auth.store";
 import useUserStore from "@/store/user.store";
 import Link from "next/link";
+import { Card, CardContent } from "@/components/ui/card";
+import PostDialog from "@/components/post/PostDialog";
+import { Heart, MessageCircle } from "lucide-react";
 
 export default function ProfilePage() {
   const fetchMe = useAuthStore((state) => state.fetchMe);
   const user = useAuthStore((state) => state.user);
-  const { uploadProfilePicture } = useUserStore();
+  const { uploadProfilePicture, fetchMyPosts } = useUserStore();
 
   const [preview, setPreview] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [open, setOpen] = useState(false); // control dialog
+  const [open, setOpen] = useState(false);
+  const [myPosts, setMyPosts] = useState(false);
   const fileInputRef = useRef(null);
 
   useEffect(() => {
@@ -41,6 +45,14 @@ export default function ProfilePage() {
     setLoading(false);
     setPreview(null);
   };
+
+  useEffect(() => {
+    const fetchPosts = async () => {
+      const posts = await fetchMyPosts();
+      setMyPosts(posts);
+    };
+    fetchPosts();
+  }, []);
 
   if (!user) return <>Hi</>;
 
@@ -109,13 +121,13 @@ export default function ProfilePage() {
 
           <div className="flex gap-6">
             <span>
-              <strong>54</strong> posts
+              <strong>{user._count?.posts}</strong> posts
             </span>
             <span>
-              <strong>12.4k</strong> followers
+              <strong>{user._count?.followers}</strong> followers
             </span>
             <span>
-              <strong>300</strong> following
+              <strong>{user._count?.following}</strong> following
             </span>
           </div>
 
@@ -127,21 +139,41 @@ export default function ProfilePage() {
       </div>
 
       {/* Posts Grid */}
-      {/* <div className="grid grid-cols-3 gap-1 mt-6">
-        {[...Array(9)].map((_, i) => (
-          <Card key={i} className="aspect-square overflow-hidden">
-            <CardContent className="p-0 h-full">
-              <Image
-                src={`https://mjzxipdpniqclwvhxfxr.supabase.co/storage/v1/object/public/Pixella/avatar.png`}
-                alt={`Post ${i + 1}`}
-                width={600}
-                height={600}
-                className="w-full h-full object-cover"
-              />
-            </CardContent>
-          </Card>
-        ))}
-      </div> */}
+      <div className="grid grid-cols-3 mt-6 gap-2">
+        {myPosts &&
+          myPosts.map((post, i) => (
+            <PostDialog post={post} key={i}>
+              <Card
+                key={i}
+                className="aspect-square overflow-hidden p-0 rounded-xs group cursor-pointer"
+              >
+                <CardContent className="p-0 h-full relative">
+                  <div
+                    className="absolute inset-0 flex items-center justify-center gap-3 
+                          bg-black/70 opacity-0 group-hover:opacity-100 
+                          transition-opacity duration-300"
+                  >
+                    <Button size="sm" variant="secondary">
+                      <Heart />
+                    </Button>
+                    <Button size="sm" variant="secondary">
+                      <MessageCircle /> {post.comments.length}
+                    </Button>
+                  </div>
+
+                  <Image
+                    src={post.image[0]}
+                    alt={`post`}
+                    width={400}
+                    height={400}
+                    className="object-cover w-full h-full"
+                    loading="lazy"
+                  />
+                </CardContent>
+              </Card>
+            </PostDialog>
+          ))}
+      </div>
     </section>
   );
 }
